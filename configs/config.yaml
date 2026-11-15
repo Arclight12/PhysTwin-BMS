@@ -1,0 +1,41 @@
+project:
+  name: "PhysTwin-BMS"
+  version: "0.1.0"
+  description: "Physics-Informed Digital Twin for Battery SoC and SoH Co-Estimation & Long-Term Prognostics"
+
+cell:
+  chemistry: "NMC"               # Supported: NMC (Chen2020), LFP (Prada2013)
+  model_type: "SPMe"             # Single Particle Model with Electrolyte (SPMe) or DFN
+  nominal_capacity_ah: 5.0       # Ampere-hours (e.g., LG M50 21700)
+  lower_voltage_cutoff_v: 2.5
+  upper_voltage_cutoff_v: 4.2
+  ambient_temp_c: 25.0
+
+degradation:
+  sei_growth: "solvent-diffusion limited"
+  lithium_plating: "partially reversible"
+  lam: true                      # Loss of active material
+
+simulation:
+  time_step_s: 1.0
+  cycles: 100                    # Multi-cycle degradation count for simulation
+  drive_cycle: "WLTP"            # Synthetic drive cycle or standard (WLTP, US06, UDDS)
+
+surrogate_model:
+  architecture: "PINN-GRU"       # Options: PINN-GRU, PINN-Mamba, Neural-ODE
+  hidden_dim: 64
+  num_layers: 2
+  sequence_length: 60            # 60-second telemetry window
+  batch_size: 32
+  learning_rate: 0.001
+  epochs: 50
+  loss_weights:
+    lambda_voltage: 1.0          # Supervised terminal voltage error
+    lambda_coulomb: 0.5          # Hard conservation of charge penalty
+    lambda_ohmic: 0.2            # Internal resistance consistency
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  checkpoints_dir: "checkpoints"
+  logs_dir: "logs"

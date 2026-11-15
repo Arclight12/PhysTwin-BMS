@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch checkpoints
+*.pt
+*.pth
+checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Data and artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Jupyter notebooks
+.ipynb_checkpoints/
+
+# Logs and cache
+*.log
+logs/
+.cache/
+wandb/
+
+# OS files
+.DS_Store
+Thumbs.db
