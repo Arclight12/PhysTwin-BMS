@@ -19,7 +19,7 @@
 ## 📁 Repository Structure
 
 ```text
-Soc-digitwin/
+phystwin-bms/
 ├── configs/
 │   └── config.yaml               # Cell chemistry, drive cycle & training hyperparams
 ├── data/
