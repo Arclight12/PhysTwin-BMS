@@ -13,3 +13,6 @@ torch>=2.0.0
 
 # Electrochemical Battery Simulation Engine
 pybamm>=24.1
+
+# Merged from Hybrid_soc_Estimator
+joblib>=1.5.0
